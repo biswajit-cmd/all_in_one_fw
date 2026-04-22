@@ -555,6 +555,7 @@ int main(void) {
     	}
     		other_tasks();
     	   	evdisconnect_reset();
+    	   	power_delivery_capacity();
 //    	   	if(ENERGY_EFFICIENT_FLAG)
 //    	   		ACCONTACTOROPERATE();
 //    	   	rectifier_fault_detection_waittime();
@@ -1807,21 +1808,21 @@ void fastLoop(){
 			one_sec_passed_flag[1] = 1;
 		}
 
-		if(!timeout_complete_flag[20])
-			timeout_counter[23]++;
+		if(!timeout_complete_flag[24])
+			timeout_counter[27]++;
 		else
-			timeout_counter[24]++;
+			timeout_counter[28]++;
 
-		if(timeout_counter[23] > 3000000)				//RFID reset
+		if(timeout_counter[27] > 3000000)				//RFID reset
 		{
-			timeout_counter[23] = 0;
-			timeout_complete_flag[20] = 1;
+			timeout_counter[27] = 0;
+			timeout_complete_flag[24] = 1;
 		}
 
-		if(timeout_counter[24] > 50000)					//RFID reset
+		if(timeout_counter[28] > 50000)					//RFID reset
 		{
-			timeout_counter[24] = 0;
-			timeout_complete_flag[21] = 1;
+			timeout_counter[28] = 0;
+			timeout_complete_flag[25] = 1;
 		}
 
 		if(timeout_flag[17])
@@ -2737,7 +2738,7 @@ void display_faults()
 				datalogflag[20] = 0; datalogflag[21] = 0;*/
 			}
 		}
-		else if(chargeinfo.StateMachineState == 1 && txn_status != 8 && EVSOCFULL[0] != 1 && gunstatus_display != 4)
+		else if(chargeinfo.StateMachineState == 1 && txn_status != 8 && EVSOCFULL[0] != 1 && gunstatus_display != 4 && reset_gun[0] == 0)
 		{
 			gunstatus_display = 2;
 		}
@@ -2863,7 +2864,7 @@ void display_faults()
 				datalogflag[20] = 0; datalogflag[21] = 0;*/
 			}
 		}
-		else if(chargeinfo_1.StateMachineState_1 == 1 && txn_status2 != 8 && EVSOCFULL[1] != 1 && gunstatus2_display != 4)
+		else if(chargeinfo_1.StateMachineState_1 == 1 && txn_status2 != 8 && EVSOCFULL[1] != 1 && gunstatus2_display != 4 && reset_gun[1] == 0)
 		{
 			gunstatus2_display = 2;
 		}
@@ -6795,16 +6796,16 @@ void other_tasks()
 		timeout_counter[22]=0;
 	}
 
-	if(timeout_complete_flag[20])
+	if(timeout_complete_flag[24])
 	{
 		if(1 == GPIO_PinRead(GPIO2, 27))
 			GPIO_PinWrite(GPIO2, 27, 0);
-		if(timeout_complete_flag[21])
+		if(timeout_complete_flag[25])
 		{
 			if(0 == GPIO_PinRead(GPIO2, 27))
 				GPIO_PinWrite(GPIO2, 27, 1);
-			timeout_complete_flag[20] = 0;
-			timeout_complete_flag[21] = 0;
+			timeout_complete_flag[24] = 0;
+			timeout_complete_flag[25] = 0;
 		}
 	}
 
@@ -7872,6 +7873,84 @@ void delay_between_log_display()
 		DATA_LOGGING(1);
 	}
 	last_logs_display_selection = logs_display_selection;
+}
+
+void power_delivery_capacity()
+{
+	set_MAX_ratings(1);
+	set_MAX_ratings(2);
+}
+
+void set_MAX_ratings(uint8_t connectorID)
+{
+	if(connectorID == 1)
+	{
+	if(chargeinfo.StateMachineState > 1 && chargeinfo.StateMachineState <= 6 && chargeinfo_1.StateMachineState_1 > 1 && chargeinfo_1.StateMachineState_1 <= 6)
+	{
+		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT2;
+		evsedcmaxlimit.EVSEMaxPower = MAX_POWER2;
+		if(!CheckGunWiseModuleWorking(1) && rectifier_fault_detect_on)
+		{
+			evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+			evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+			evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+		}
+	}
+	else
+	{
+		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT;
+		evsedcmaxlimit.EVSEMaxPower = MAX_POWER;
+		if(!CheckGunWiseModuleWorking(1) && rectifier_fault_detect_on)
+		{
+			evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+			evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+			evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+		}
+		if(!CheckGunWiseModuleWorking(2) && rectifier_fault_detect_on)
+		{
+			if(evsedcmaxlimit.EVSEMaxCurrent != MAX_CURRENT3)
+				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT2;
+			if(evsedcmaxlimit.EVSEMaxPower != MAX_POWER3)
+				evsedcmaxlimit.EVSEMaxPower = MAX_POWER2;
+		}
+	}
+	}
+	else
+	{
+		if(chargeinfo.StateMachineState > 1 && chargeinfo.StateMachineState <= 6 && chargeinfo_1.StateMachineState_1 > 1 && chargeinfo_1.StateMachineState_1 <= 6)
+		{
+			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT2;
+			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER2;
+			if(!CheckGunWiseModuleWorking(2) && rectifier_fault_detect_on)
+			{
+				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+			}
+		}
+		else
+		{
+			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT;
+			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER;
+			if(!CheckGunWiseModuleWorking(2) && rectifier_fault_detect_on)
+			{
+				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+			}
+			if(!CheckGunWiseModuleWorking(1) && rectifier_fault_detect_on)
+			{
+				if(evsedcmaxlimit_1.EVSEMaxCurrent_1 != MAX_CURRENT3)
+					evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT2;
+				if(evsedcmaxlimit_1.EVSEMaxPower_1 != MAX_POWER3)
+					evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER2;
+			}
+		}
+	}
 }
 
 bool CheckGunWiseModuleWorking(uint8_t gun_no)

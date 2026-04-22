@@ -5,7 +5,7 @@
  * Generated linker script file for MIMXRT1024xxxxx
  * Created from memory.ldt by FMCreateLinkMemory
  * Using Freemarker v2.3.30
- * MCUXpresso IDE v11.9.0 [Build 2144] [2024-01-05] on 22-Apr-2026, 8:02:36 am
+ * MCUXpresso IDE v11.9.0 [Build 2144] [2024-01-05] on 22-Apr-2026, 12:05:19 pm
  */
 
 MEMORY

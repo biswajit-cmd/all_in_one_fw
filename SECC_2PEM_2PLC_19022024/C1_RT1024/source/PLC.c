@@ -2371,9 +2371,9 @@ void isolation_precharge_state_handle(uint8_t connector)
 		threshold_resistance[0] = evsedcstatus.EVSEPresentVoltage * 100;
 		if(no_of_modules_alive[0]>0)
 			countactivemodule = no_of_modules_alive[0];
-		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-		evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//		evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
 
 		if((chargeinfo_1.StateMachineState_1 <= 0x01 || chargeinfo_1.StateMachineState_1 >= 0x07) && !dcmetercommfailure && !plc_failure && !plc1_vehicle_error && !handlefaultoperation_1)
 		{
@@ -2390,9 +2390,9 @@ void isolation_precharge_state_handle(uint8_t connector)
 			}
 //			if(no_of_modules_alive[1] > 0)
 //			{
-			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
 
 //			modulechangeover_var2++;
 //			if(modulechangeover_var2>RAMP_TIME_MODULE_CHANGEOVER)
@@ -2558,9 +2558,9 @@ void isolation_precharge_state_handle(uint8_t connector)
 		else if(chargeinfo_1.StateMachineState_1 == 0x05)
 			evsedcstatus_1.EVSEPresentCurrent_1 = evdcchargetargets_1.EVTargetCurrent_1;
 		threshold_resistance[1] = evsedcstatus_1.EVSEPresentVoltage_1 * 100;
-		evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-		evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-		evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//		evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//		evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//		evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
 		if(no_of_modules_alive[1]>0)
 			countactivemodule2 = no_of_modules_alive[1];
 
@@ -2625,23 +2625,23 @@ void setMaxVIP(uint8_t connector)
 {
 	if(1 == connector)
 	{
-		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-		evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//		evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//		evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//		evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
 		if(chargeinfo_1.StateMachineState_1 == 0x06)
 		{
-			if(!demandAbove25[1])
-			{
-				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
-			}
-			else
-			{
-				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
-			}
+//			if(!demandAbove25[1])
+//			{
+//				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//			}
+//			else
+//			{
+//				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//			}
 //			if(chargeinfo.StateMachineState>=2 && chargeinfo.StateMachineState<=6)
 //			{
 //				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
@@ -2689,23 +2689,23 @@ void setMaxVIP(uint8_t connector)
 	}
 	else if(2 == connector)
 	{
-		evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-		evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-		evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//		evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//		evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//		evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
 		if(chargeinfo.StateMachineState == 0x06)
 		{
-			if(!demandAbove25[0])
-			{
-				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
-			}
-			else
-			{
-				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
-			}
+//			if(!demandAbove25[0])
+//			{
+//				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//			}
+//			else
+//			{
+//				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//			}
 //			if(chargeinfo_1.StateMachineState_1>=2 && chargeinfo_1.StateMachineState_1<=6)
 //			{
 //				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
@@ -3823,9 +3823,9 @@ void chargingState()
 			if(demandAbove25[0])
 			{
 
-				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//				evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//				evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//				evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
 //				countactivemodule = 2 * NO_OF_MODULES_PER_GUN;
 //				if(no_of_modules_alive[0]>0)
 //					countactivemodule = no_of_modules_alive[0]+no_of_modules_alive[1];
@@ -3909,9 +3909,9 @@ void chargingState()
 				}
 //				if(no_of_modules_alive[0]>0)
 //				{
-					evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-					evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
-					evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
+//					evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//					evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT3;
+//					evsedcmaxlimit.EVSEMaxPower = MAX_POWER3;
 //				if((readalarmstatus[0] == 0x00000000 || PowerLimitfaultDisable(0, 0)) && (readalarmstatus[1] == 0x00000000 || PowerLimitfaultDisable(1, 0)) && !PEMcommflag[0] && !PEMcommflag[1])
 //				{
 //					modulechangeover_var2++;
@@ -5890,9 +5890,9 @@ void chargingState()
 			if(demandAbove25[1])
 			{
 
-				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
 //				if(no_of_modules_alive[1]>0)
 //					countactivemodule2 = no_of_modules_alive[0] + no_of_modules_alive[1];
 //				if((readalarmstatus[0] == 0x00000000 || PowerLimitfaultDisable(0, 0)) && readalarmstatus[1] == 0x00400000 && !PEMcommflag[0] && !PEMcommflag[1])
@@ -5975,9 +5975,9 @@ void chargingState()
 				}
 //				if(no_of_modules_alive[1]>0)
 //				{
-				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
-				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
+//				evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//				evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT3;
+//				evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER3;
 //				if((readalarmstatus[0] == 0x00000000 || PowerLimitfaultDisable(0, 0)) && (readalarmstatus[1] == 0x00000000 || PowerLimitfaultDisable(1, 0)) && !PEMcommflag[0] && !PEMcommflag[1])
 //				{
 //					modulechangeover_var2++;

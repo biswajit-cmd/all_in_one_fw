@@ -998,12 +998,12 @@ void OCPP_COMM()
 				{
 					MAX_CURRENT = 100;
 					MAX_CURRENT2 = 100;
-					MAX_CURRENT3 = 100;
+					MAX_CURRENT3 = 0;
 				}
 				if(max_p_setting == 0)
 				{
 					MAX_POWER2 = 30000;
-					MAX_POWER3 = 30000;
+					MAX_POWER3 = 0;
 					MAX_POWER = 30000;
 				}
 //				if(chargeinfo.StateMachineState < 2 && chargeinfo_1.StateMachineState_1 < 2)
@@ -1014,12 +1014,12 @@ void OCPP_COMM()
 					{
 						MAX_CURRENT = max_i_setting;
 						MAX_CURRENT2 = max_i_setting;
-						MAX_CURRENT3 = max_i_setting;
+						MAX_CURRENT3 = 0;
 					}
 					if(max_p_setting != 0)
 					{
 						MAX_POWER2 = max_p_setting * 1000;
-						MAX_POWER3 = max_p_setting * 1000;
+						MAX_POWER3 = 0;
 						MAX_POWER = max_p_setting * 1000;
 					}
 //				}
@@ -1034,13 +1034,13 @@ void OCPP_COMM()
 				if(max_i_setting == 0)
 				{
 					MAX_CURRENT = 200;
-					MAX_CURRENT2 = 200;
-					MAX_CURRENT3 = 200;
+					MAX_CURRENT2 = 100;
+					MAX_CURRENT3 = 0;
 				}
 				if(max_p_setting == 0)
 				{
-					MAX_POWER2 = 60000;
-					MAX_POWER3 = 60000;
+					MAX_POWER2 = 30000;
+					MAX_POWER3 = 0;
 					MAX_POWER = 60000;
 				}
 //				if(chargeinfo.StateMachineState < 2 && chargeinfo_1.StateMachineState_1 < 2)
@@ -1050,13 +1050,13 @@ void OCPP_COMM()
 					if(max_i_setting != 0)
 					{
 						MAX_CURRENT = max_i_setting;
-						MAX_CURRENT2 = max_i_setting;
-						MAX_CURRENT3 = max_i_setting;
+						MAX_CURRENT2 = max_i_setting / 2;
+						MAX_CURRENT3 = 0;
 					}
 					if(max_p_setting != 0)
 					{
-						MAX_POWER2 = max_p_setting * 1000;
-						MAX_POWER3 = max_p_setting * 1000;
+						MAX_POWER2 = max_p_setting * 1000 / 2;
+						MAX_POWER3 = 0;
 						MAX_POWER = max_p_setting * 1000;
 					}
 //				}
@@ -1071,13 +1071,13 @@ void OCPP_COMM()
 				if(max_i_setting == 0)
 				{
 					MAX_CURRENT = 250;
-					MAX_CURRENT2 = 250;
-					MAX_CURRENT3 = 250;
+					MAX_CURRENT2 = 125;
+					MAX_CURRENT3 = 0;
 				}
 				if(max_p_setting == 0)
 				{
-					MAX_POWER2 = 120000;
-					MAX_POWER3 = 120000;
+					MAX_POWER2 = 60000;
+					MAX_POWER3 = 0;
 					MAX_POWER = 120000;
 				}
 //				if(chargeinfo.StateMachineState < 2 && chargeinfo_1.StateMachineState_1 < 2)
@@ -1087,13 +1087,13 @@ void OCPP_COMM()
 					if(max_i_setting != 0)
 					{
 						MAX_CURRENT = max_i_setting;
-						MAX_CURRENT2 = max_i_setting;
-						MAX_CURRENT3 = max_i_setting;
+						MAX_CURRENT2 = max_i_setting / 2;
+						MAX_CURRENT3 = 0;
 					}
 					if(max_p_setting != 0)
 					{
-						MAX_POWER2 = max_p_setting * 1000;
-						MAX_POWER3 = max_p_setting * 1000;
+						MAX_POWER2 = max_p_setting * 1000 / 2;
+						MAX_POWER3 = 0;
 						MAX_POWER = max_p_setting * 1000;
 					}
 //				}
@@ -1108,13 +1108,13 @@ void OCPP_COMM()
 				if(max_i_setting == 0)
 				{
 					MAX_CURRENT = 250;
-					MAX_CURRENT2 = 250;
-					MAX_CURRENT3 = 250;
+					MAX_CURRENT2 = 125;
+					MAX_CURRENT3 = 0;
 				}
 				if(max_p_setting == 0)
 				{
-					MAX_POWER2 = 240000;
-					MAX_POWER3 = 240000;
+					MAX_POWER2 = 120000;
+					MAX_POWER3 = 0;
 					MAX_POWER = 240000;
 				}
 //				if(chargeinfo.StateMachineState < 2 && chargeinfo_1.StateMachineState_1 < 2)
@@ -1124,13 +1124,13 @@ void OCPP_COMM()
 					if(max_i_setting != 0)
 					{
 						MAX_CURRENT = max_i_setting;
-						MAX_CURRENT2 = max_i_setting;
-						MAX_CURRENT3 = max_i_setting;
+						MAX_CURRENT2 = max_i_setting / 2;
+						MAX_CURRENT3 = 0;
 					}
 					if(max_p_setting != 0)
 					{
-						MAX_POWER2 = max_p_setting * 1000;
-						MAX_POWER3 = max_p_setting * 1000;
+						MAX_POWER2 = max_p_setting * 1000 / 2;
+						MAX_POWER3 = 0;
 						MAX_POWER = max_p_setting * 1000;
 					}
 //				}
@@ -1138,12 +1138,12 @@ void OCPP_COMM()
 			}
 			}
 
-			evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
-			evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT;
-			evsedcmaxlimit.EVSEMaxPower = MAX_POWER;
-			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
-			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT;
-			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER;
+//			evsedcmaxlimit.EVSEMaxVoltage = MAX_VOLTAGE;
+//			evsedcmaxlimit.EVSEMaxCurrent = MAX_CURRENT;
+//			evsedcmaxlimit.EVSEMaxPower = MAX_POWER;
+//			evsedcmaxlimit_1.EVSEMaxVoltage_1 = MAX_VOLTAGE;
+//			evsedcmaxlimit_1.EVSEMaxCurrent_1 = MAX_CURRENT;
+//			evsedcmaxlimit_1.EVSEMaxPower_1 = MAX_POWER;
 
 //				if(txn_status == 1 && rfid_status == 0)
 //				{
