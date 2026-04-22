@@ -1,1 +1,1 @@
-copied from _29122025_ at 13:21 31-01-2026
+autocharge and other modes integrated final firmware. 
